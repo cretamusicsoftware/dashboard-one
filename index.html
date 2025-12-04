@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creta Dashboard One</title>
+
+    <!-- Google Fonts preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Import Inter font family -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Material Symbols Icons -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Include Chart.js library for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Sidebar of the dashboard -->
+      <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="dashboard-brand">
+          <!-- Sidebar toggle button for collapsing/expanding -->
+          <button class="dashboard-sidebar-toggle">
+            <span class="material-symbols-rounded">menu</span>
+          </button>
+          <!-- Dashboard logo or title -->
+          <a class="logo">Dashboard</a>
+        </div>
+
+        <!-- Navigation links inside the sidebar -->
+        <nav class="dashboard-nav">
+          <div class="dashboard-nav-section">
+            <!-- Each nav item corresponds to a dashboard view -->
+            <a href="#" class="dashboard-nav-item active" data-view="overview">
+              <span class="nav-icon material-symbols-rounded">dashboard</span>
+              <span class="nav-label">Overview</span>
+            </a>
+            <a href="#" class="dashboard-nav-item" data-view="projects">
+              <span class="nav-icon material-symbols-rounded">folder</span>
+              <span class="nav-label">Projects</span>
+            </a>
+            <a href="#" class="dashboard-nav-item" data-view="tasks">
+              <span class="nav-icon material-symbols-rounded">checklist</span>
+              <span class="nav-label">Tasks</span>
+            </a>
+            <a href="#" class="dashboard-nav-item" data-view="reports">
+              <span class="nav-icon material-symbols-rounded">bar_chart</span>
+              <span class="nav-label">Reports</span>
+            </a>
+            <a href="#" class="dashboard-nav-item" data-view="settings">
+              <span class="nav-icon material-symbols-rounded">settings</span>
+              <span class="nav-label">Settings</span>
+            </a>
+          </div>
+        </nav>
+
+        <!-- Footer section with back-to-site button -->
+        <div class="sidebar-footer">
+          <a href="#" class="btn btn-secondary sidebar-back-button">
+            <span class="material-symbols-rounded">home</span>
+            <span class="btn-label">Back to Site</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Overlay for mobile sidebar -->
+      <div class="dashboard-sidebar-overlay" id="dashboardSidebarOverlay"></div>
+
+      <!-- Main content area -->
+      <main class="dashboard-main">
+        <!-- Header section of the dashboard -->
+        <header class="dashboard-header">
+          <!-- Header left content (toggle button + title) -->
+          <div class="dashboard-header-content">
+            <button class="dashboard-sidebar-toggle">
+              <span class="material-symbols-rounded">menu</span>
+            </button>
+            <h1 class="dashboard-header-title" id="dashboardTitle">Overview</h1>
+          </div>
+
+          <!-- Search bar container -->
+          <div class="search-container" id="searchContainer">
+            <span class="search-icon material-symbols-rounded">search</span>
+            <input
+              type="search"
+              class="search-input form-input"
+              placeholder="Search projects, tasks, reports..."
+              id="searchInput"
+            />
+            <button class="search-close btn" id="searchClose">
+              <span class="material-symbols-rounded">close</span>
+            </button>
+          </div>
+
+          <!-- Header actions (mobile search, notifications, user menu) -->
+          <div class="dashboard-header-actions">
+            <!-- Mobile search button -->
+            <button
+              class="mobile-search-btn btn btn-ghost"
+              id="mobileSearchBtn"
+            >
+              <span class="material-symbols-rounded">search</span>
+            </button>
+
+            <!-- Notification icon with badge -->
+            <div class="notification-button">
+              <span class="material-symbols-rounded">notifications</span>
+              <div class="notification-badge">3</div>
+            </div>
+
+            <!-- User profile menu -->
+            <div class="user-menu" id="userMenu">
+              <div class="user-menu-trigger" id="user-menu-trigger">
+                <div class="user-avatar-small">
+                  <img src="user.png" alt="User Avatar" />
+                </div>
+              </div>
+              <div class="user-menu-dropdown">
+                <!-- Profile link -->
+                <a href="#" class="user-menu-item">
+                  <span class="icon material-symbols-rounded">person</span>
+                  <span>Profile</span>
+                </a>
+                <!-- Theme toggle inside dropdown -->
+                <div class="user-menu-item theme-item">
+                  <span class="icon material-symbols-rounded">palette</span>
+                  <div class="theme-toggle" id="theme-toggle">
+                    <div class="theme-option active" data-theme="light">
+                      Light
+                    </div>
+                    <div class="theme-option" data-theme="dark">Dark</div>
+                  </div>
+                </div>
+                <!-- Logout link -->
+                <a href="#" class="user-menu-item">
+                  <span class="icon material-symbols-rounded">logout</span>
+                  <span>Sign Out</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dashboard views container -->
+        <div class="dashboard-content">
+          <!-- Overview view with stats, charts, and recent activity -->
+          <div class="dashboard-view active" id="overview">
+            <!-- Stats cards section -->
+            <div class="stats-grid">
+              <!-- Individual stat card -->
+              <div class="stat-card">
+                <div class="stat-card-header">
+                  <div class="stat-card-title">Total Projects</div>
+                  <div class="stat-card-icon primary">
+                    <span class="material-symbols-rounded">folder</span>
+                  </div>
+                </div>
+                <div class="stat-card-value">00</div>
+                <div class="stat-card-change positive">
+                  <span class="material-symbols-rounded">trending_up</span>
+                  <span>+0 this week</span>
+                </div>
+              </div>
+
+              <!-- Other stat cards (Completed Tasks, Pending Tasks, Team Members) follow same structure -->
+              <div class="stat-card">
+                <div class="stat-card-header">
+                  <div class="stat-card-title">Completed Tasks</div>
+                  <div class="stat-card-icon success">
+                    <span class="material-symbols-rounded">check_circle</span>
+                  </div>
+                </div>
+                <div class="stat-card-value">00</div>
+                <div class="stat-card-change positive">
+                  <span class="material-symbols-rounded">trending_up</span>
+                  <span>+0% from last week</span>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-header">
+                  <div class="stat-card-title">Pending Tasks</div>
+                  <div class="stat-card-icon warning">
+                    <span class="material-symbols-rounded">schedule</span>
+                  </div>
+                </div>
+                <div class="stat-card-value">00</div>
+                <div class="stat-card-change negative">
+                  <span class="material-symbols-rounded">trending_down</span>
+                  <span>-0 from last week</span>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-header">
+                  <div class="stat-card-title">Team Members</div>
+                  <div class="stat-card-icon info">
+                    <span class="material-symbols-rounded">group</span>
+                  </div>
+                </div>
+                <div class="stat-card-value">00</div>
+                <div class="stat-card-change positive">
+                  <span class="material-symbols-rounded">trending_up</span>
+                  <span>+0 new member</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts section -->
+            <div class="chart-grid">
+              <!-- Project Progress chart -->
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">Project Progress</h3>
+                  <p class="chart-card-subtitle">Completion rate over time</p>
+                </div>
+                <div class="chart-container">
+                  <canvas id="progressChart"></canvas>
+                </div>
+              </div>
+
+              <!-- Task Distribution chart -->
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">Task Distribution</h3>
+                  <p class="chart-card-subtitle">Tasks by category</p>
+                </div>
+                <div class="chart-container">
+                  <canvas id="categoryChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Projects table -->
+            <div class="dashboard-table-container">
+              <div class="dashboard-table-header">
+                <h3 class="dashboard-table-title">Recent Projects</h3>
+                <a href="#" class="btn btn-secondary">View All</a>
+              </div>
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Project</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                    <th>Due Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Individual project row -->
+                  <tr>
+                    <td>
+                      <div class="project-title-cell">
+                        <div class="project-icon">
+                          <span class="material-symbols-rounded">web</span>
+                        </div>
+                        <div class="project-info">
+                          <div class="project-title-text">Website Redesign</div>
+                          <div class="project-meta-text">
+                            Frontend • 0 tasks
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>0%</td>
+                    <td>
+                      <span class="status-badge success">In Progress</span>
+                    </td>
+                    <td>Jan 01, 2026</td>
+                  </tr>
+                  <!-- Other project rows follow similar structure -->
+                  <tr>
+                    <td>
+                      <div class="project-title-cell">
+                        <div class="project-icon">
+                          <span class="material-symbols-rounded"
+                            >phone_android</span
+                          >
+                        </div>
+                        <div class="project-info">
+                          <div class="project-title-text">Mobile App</div>
+                          <div class="project-meta-text">Mobile • 0 tasks</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>0%</td>
+                    <td>
+                      <span class="status-badge warning">In Progress</span>
+                    </td>
+                    <td>Jan 01, 2026</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="project-title-cell">
+                        <div class="project-icon">
+                          <span class="material-symbols-rounded">database</span>
+                        </div>
+                        <div class="project-info">
+                          <div class="project-title-text">
+                            Database Migration
+                          </div>
+                          <div class="project-meta-text">Backend • 0 tasks</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>0%</td>
+                    <td><span class="status-badge success">Completed</span></td>
+                    <td>Jan 01, 2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Other dashboard views (Projects, Tasks, Reports, Settings) with empty-state placeholders -->
+          <div class="dashboard-view" id="projects">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <span class="material-symbols-rounded">folder</span>
+              </div>
+              <h3 class="empty-state-title">Projects</h3>
+              <p class="empty-state-description">
+                Manage your projects here. Create new projects, track progress,
+                and collaborate with your team.
+              </p>
+            </div>
+          </div>
+
+          <div class="dashboard-view" id="tasks">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <span class="material-symbols-rounded">checklist</span>
+              </div>
+              <h3 class="empty-state-title">Tasks</h3>
+              <p class="empty-state-description">
+                View and manage all your tasks. Create new tasks, set
+                priorities, and track completion status.
+              </p>
+            </div>
+          </div>
+
+          <div class="dashboard-view" id="reports">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <span class="material-symbols-rounded">bar_chart</span>
+              </div>
+              <h3 class="empty-state-title">Reports</h3>
+              <p class="empty-state-description">
+                Generate detailed reports and analytics. View project
+                performance, team productivity, and time tracking data.
+              </p>
+            </div>
+          </div>
+
+          <div class="dashboard-view" id="settings">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <span class="material-symbols-rounded">settings</span>
+              </div>
+              <h3 class="empty-state-title">Settings</h3>
+              <p class="empty-state-description">
+                Configure your dashboard preferences, manage team members, and
+                customize your workspace.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
